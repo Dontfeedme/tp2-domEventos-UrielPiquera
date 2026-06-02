@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 1: Menú de meriendas</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main>
+    <div class="cabecera">
+      <h1>Ejercicio 1: Menú de meriendas</h1>
+      <p>Mostrar una lista desde un arreglo y, al hacer clic, indicar cuántos elementos tiene.</p>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="destacados.html">Ejercicio 2</a>
+        <a href="listado.html">Ejercicio 3</a>
+      </nav>
+    </div>
+
+    <div class="panel">
+      <h2>Meriendas disponibles</h2>
+      <ul id="lista-meriendas"></ul>
+    </div>
+
+    <button id="btn-contar">Mostrar cantidad</button>
+    <p id="resultado">Cantidad: pendiente.</p>
+  </main>
+
+  <script>
+    // 1) Arreglo con al menos 5 meriendas
+    const meriendas = ["Yogur", "Fruta", "Tostadas", "Barrita de cereal", "Licuado"];
+
+    // 2) Mostrar la lista en el DOM usando un método de arreglos (forEach)
+    const lista = document.getElementById("lista-meriendas");
+
+    meriendas.forEach((merienda) => {
+      const li = document.createElement("li");
+      li.textContent = merienda;
+      lista.appendChild(li);
+    });
+
+    // 3) Botón que, al hacer clic, muestra cuántos elementos tiene el arreglo
+    const boton = document.getElementById("btn-contar");
+    const resultado = document.getElementById("resultado");
+
+    boton.addEventListener("click", () => {
+      resultado.textContent = "Cantidad: " + meriendas.length + " meriendas.";
+    });
+  </script>
+</body>
+</html>
