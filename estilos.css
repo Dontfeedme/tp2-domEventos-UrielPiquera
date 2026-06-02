@@ -120,3 +120,13 @@ ul li {
   background-color: lightblue;
   border-color: #2f5fdc;
 }
+
+/* ====== Pie de página ====== */
+.pie {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  margin-top: 15px;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 10px;
+}
