@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 3: Filtrado de elementos</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main>
+    <div class="cabecera">
+      <h1>Ejercicio 3: Filtrado simple</h1>
+      <p>Mostrar todos los elementos o filtrar solo una categoría usando filter.</p>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="destacados.html">Ejercicio 2</a>
+        <a href="listado.html">Ejercicio 3</a>
+      </nav>
+    </div>
+
+    <div class="panel">
+      <button id="btn-todos">Mostrar todos</button>
+      <button id="btn-frutas">Mostrar solo frutas</button>
+
+      <div id="contenedor"></div>
+    </div>
+  </main>
+
+  <script>
+    // Arreglo con al menos 6 elementos
+    const alimentos = [
+      { nombre: "Manzana", categoria: "fruta" },
+      { nombre: "Banana", categoria: "fruta" },
+      { nombre: "Naranja", categoria: "fruta" },
+      { nombre: "Pan", categoria: "otro" },
+      { nombre: "Queso", categoria: "otro" },
+      { nombre: "Galletas", categoria: "otro" }
+    ];
+
+    const contenedor = document.getElementById("contenedor");
+
+    // Función que dibuja en pantalla la lista que reciba
+    function mostrar(lista) {
+      contenedor.innerHTML = ""; // limpiar antes de volver a dibujar
+      lista.forEach((item) => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "tarjeta";
+        tarjeta.innerHTML =
+          "<h3>" + item.nombre + "</h3>" +
+          "<p>Categoría: " + item.categoria + "</p>";
+        contenedor.appendChild(tarjeta);
+      });
+    }
+
+    // Mostrar todos al cargar la página
+    mostrar(alimentos);
+
+    // Botón "Mostrar todos"
+    document.getElementById("btn-todos").addEventListener("click", () => {
+      mostrar(alimentos);
+    });
+
+    // Botón "Mostrar solo frutas" usando filter
+    document.getElementById("btn-frutas").addEventListener("click", () => {
+      const soloFrutas = alimentos.filter((item) => item.categoria === "fruta");
+      mostrar(soloFrutas);
+    });
+  </script>
+</body>
+</html>
